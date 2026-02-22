@@ -1,0 +1,341 @@
+{
+    "EHR": {
+      "Patients": [
+        {
+          "Patient": {
+            "PID": "P001",
+            "Personal_Details": {
+              "Name": "Alice Johnson",
+              "DOB": "1985-04-12",
+              "Sex": "Female"
+            },
+            "Appointments": [
+              {
+                "Appointment_ID": "A001-1",
+                "Date": "2025-01-10",
+                "Care_Plan": {
+                  "Diagnosis": ["Hypertension"],
+                  "Medications": ["Lisinopril"],
+                  "Procedures": [],
+                  "Labs": ["Basic Metabolic Panel"],
+                  "Recovery_Plan": {
+                    "Follow_Up": "4 weeks",
+                    "Lifestyle_Modification": "Low sodium diet"
+                  }
+                },
+                "Billing": {
+                  "Insurance": {
+                    "Provider": "Aetna",
+                    "Plan_Type": "PPO"
+                  },
+                  "Charges": {
+                    "Medications": 25,
+                    "Procedures": 0,
+                    "Consultation": 150
+                  }
+                }
+              },
+              {
+                "Appointment_ID": "A001-2",
+                "Date": "2025-02-14",
+                "Care_Plan": {
+                  "Diagnosis": ["Hypertension", "Hyperlipidemia"],
+                  "Medications": ["Lisinopril", "Atorvastatin"],
+                  "Procedures": [],
+                  "Labs": ["Lipid Panel"],
+                  "Recovery_Plan": {
+                    "Follow_Up": "3 months",
+                    "Lifestyle_Modification": "Exercise 30 mins daily"
+                  }
+                },
+                "Billing": {
+                  "Insurance": {
+                    "Provider": "Aetna",
+                    "Plan_Type": "PPO"
+                  },
+                  "Charges": {
+                    "Medications": 60,
+                    "Procedures": 0,
+                    "Consultation": 150
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Patient": {
+            "PID": "P002",
+            "Personal_Details": {
+              "Name": "Brian Lee",
+              "DOB": "1972-11-03",
+              "Sex": "Male"
+            },
+            "Appointments": [
+              {
+                "Appointment_ID": "A002-1",
+                "Date": "2025-01-05",
+                "Care_Plan": {
+                  "Diagnosis": ["Type 2 Diabetes"],
+                  "Medications": ["Metformin"],
+                  "Procedures": [],
+                  "Labs": ["HbA1c"],
+                  "Recovery_Plan": {
+                    "Follow_Up": "3 months",
+                    "Lifestyle_Modification": "Weight loss plan"
+                  }
+                },
+                "Billing": {
+                  "Insurance": {
+                    "Provider": "UnitedHealthcare",
+                    "Plan_Type": "HMO"
+                  },
+                  "Charges": {
+                    "Medications": 30,
+                    "Procedures": 0,
+                    "Consultation": 180
+                  }
+                }
+              },
+              {
+                "Appointment_ID": "A002-2",
+                "Date": "2025-03-10",
+                "Care_Plan": {
+                  "Diagnosis": ["Type 2 Diabetes", "Peripheral Neuropathy"],
+                  "Medications": ["Metformin", "Gabapentin"],
+                  "Procedures": [],
+                  "Labs": ["HbA1c", "Vitamin B12"],
+                  "Recovery_Plan": {
+                    "Follow_Up": "2 months",
+                    "Lifestyle_Modification": "Foot care monitoring"
+                  }
+                },
+                "Billing": {
+                  "Insurance": {
+                    "Provider": "UnitedHealthcare",
+                    "Plan_Type": "HMO"
+                  },
+                  "Charges": {
+                    "Medications": 75,
+                    "Procedures": 0,
+                    "Consultation": 200
+                  }
+                }
+              },
+              {
+                "Appointment_ID": "A002-3",
+                "Date": "2025-05-20",
+                "Care_Plan": {
+                  "Diagnosis": ["Type 2 Diabetes"],
+                  "Medications": ["Metformin", "Insulin"],
+                  "Procedures": ["Insulin Administration Training"],
+                  "Labs": ["HbA1c"],
+                  "Recovery_Plan": {
+                    "Follow_Up": "1 month",
+                    "Lifestyle_Modification": "Daily glucose monitoring"
+                  }
+                },
+                "Billing": {
+                  "Insurance": {
+                    "Provider": "UnitedHealthcare",
+                    "Plan_Type": "HMO"
+                  },
+                  "Charges": {
+                    "Medications": 120,
+                    "Procedures": 250,
+                    "Consultation": 200
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Patient": {
+            "PID": "P003",
+            "Personal_Details": {
+              "Name": "Carla Mendes",
+              "DOB": "1990-07-22",
+              "Sex": "Female"
+            },
+            "Appointments": [
+              {
+                "Appointment_ID": "A003-1",
+                "Date": "2025-02-01",
+                "Care_Plan": {
+                  "Diagnosis": ["Migraine"],
+                  "Medications": ["Sumatriptan"],
+                  "Procedures": [],
+                  "Labs": [],
+                  "Recovery_Plan": {
+                    "Follow_Up": "As needed",
+                    "Lifestyle_Modification": "Sleep hygiene"
+                  }
+                },
+                "Billing": {
+                  "Insurance": {
+                    "Provider": "Cigna",
+                    "Plan_Type": "EPO"
+                  },
+                  "Charges": {
+                    "Medications": 40,
+                    "Procedures": 0,
+                    "Consultation": 130
+                  }
+                }
+              },
+              {
+                "Appointment_ID": "A003-2",
+                "Date": "2025-04-15",
+                "Care_Plan": {
+                  "Diagnosis": ["Migraine", "Anxiety"],
+                  "Medications": ["Sumatriptan", "Sertraline"],
+                  "Procedures": [],
+                  "Labs": ["Thyroid Panel"],
+                  "Recovery_Plan": {
+                    "Follow_Up": "6 weeks",
+                    "Lifestyle_Modification": "Stress reduction therapy"
+                  }
+                },
+                "Billing": {
+                  "Insurance": {
+                    "Provider": "Cigna",
+                    "Plan_Type": "EPO"
+                  },
+                  "Charges": {
+                    "Medications": 85,
+                    "Procedures": 0,
+                    "Consultation": 160
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Patient": {
+            "PID": "P004",
+            "Personal_Details": {
+              "Name": "David Patel",
+              "DOB": "1965-09-18",
+              "Sex": "Male"
+            },
+            "Appointments": [
+              {
+                "Appointment_ID": "A004-1",
+                "Date": "2025-01-12",
+                "Care_Plan": {
+                  "Diagnosis": ["Coronary Artery Disease"],
+                  "Medications": ["Aspirin", "Clopidogrel", "Metoprolol"],
+                  "Procedures": ["Cardiac Catheterization"],
+                  "Labs": ["Troponin", "Lipid Panel"],
+                  "Recovery_Plan": {
+                    "Follow_Up": "2 weeks",
+                    "Lifestyle_Modification": "Cardiac rehab"
+                  }
+                },
+                "Billing": {
+                  "Insurance": {
+                    "Provider": "BlueCross BlueShield",
+                    "Plan_Type": "PPO"
+                  },
+                  "Charges": {
+                    "Medications": 110,
+                    "Procedures": 5000,
+                    "Consultation": 250
+                  }
+                }
+              },
+              {
+                "Appointment_ID": "A004-2",
+                "Date": "2025-03-01",
+                "Care_Plan": {
+                  "Diagnosis": ["Coronary Artery Disease"],
+                  "Medications": ["Aspirin", "Clopidogrel", "Metoprolol", "Atorvastatin"],
+                  "Procedures": [],
+                  "Labs": ["Lipid Panel"],
+                  "Recovery_Plan": {
+                    "Follow_Up": "3 months",
+                    "Lifestyle_Modification": "Dietary counseling"
+                  }
+                },
+                "Billing": {
+                  "Insurance": {
+                    "Provider": "BlueCross BlueShield",
+                    "Plan_Type": "PPO"
+                  },
+                  "Charges": {
+                    "Medications": 140,
+                    "Procedures": 0,
+                    "Consultation": 220
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Patient": {
+            "PID": "P005",
+            "Personal_Details": {
+              "Name": "Emily Zhang",
+              "DOB": "2001-12-30",
+              "Sex": "Female"
+            },
+            "Appointments": [
+              {
+                "Appointment_ID": "A005-1",
+                "Date": "2025-01-08",
+                "Care_Plan": {
+                  "Diagnosis": ["Acute Bronchitis"],
+                  "Medications": ["Azithromycin", "Albuterol"],
+                  "Procedures": [],
+                  "Labs": ["Chest X-Ray"],
+                  "Recovery_Plan": {
+                    "Follow_Up": "2 weeks",
+                    "Lifestyle_Modification": "Hydration and rest"
+                  }
+                },
+                "Billing": {
+                  "Insurance": {
+                    "Provider": "Oscar Health",
+                    "Plan_Type": "HMO"
+                  },
+                  "Charges": {
+                    "Medications": 55,
+                    "Procedures": 200,
+                    "Consultation": 120
+                  }
+                }
+              },
+              {
+                "Appointment_ID": "A005-2",
+                "Date": "2025-06-01",
+                "Care_Plan": {
+                  "Diagnosis": ["Seasonal Allergies"],
+                  "Medications": ["Loratadine"],
+                  "Procedures": [],
+                  "Labs": [],
+                  "Recovery_Plan": {
+                    "Follow_Up": "As needed",
+                    "Lifestyle_Modification": "Avoid pollen exposure"
+                  }
+                },
+                "Billing": {
+                  "Insurance": {
+                    "Provider": "Oscar Health",
+                    "Plan_Type": "HMO"
+                  },
+                  "Charges": {
+                    "Medications": 20,
+                    "Procedures": 0,
+                    "Consultation": 100
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }

@@ -1,0 +1,18 @@
+{
+  "name": "mock-ehr-server",
+  "version": "1.0.0",
+  "description": "Mock EHR system for development and testing",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {},
+  "keywords": [
+    "ehr",
+    "mock",
+    "mcp",
+    "health"
+  ],
+  "author": "",
+  "license": "MIT"
+}
