@@ -1,132 +1,96 @@
 #!/usr/bin/env node
 
-// Simple test to verify the MCP server works correctly
+// Test the HTTP MCP server
 
-import { spawn } from 'child_process';
-import { fileURLToPath } from 'url';
-import { dirname, join } from 'path';
+const BASE_URL = process.env.TEST_URL || "http://localhost:3000";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+async function sendMCP(method, params = {}) {
+  const res = await fetch(`${BASE_URL}/mcp`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: Math.floor(Math.random() * 10000),
+      method,
+      params
+    })
+  });
+  return res.json();
+}
 
-const serverPath = join(__dirname, 'server.js');
+async function runTests() {
+  console.log("Testing Mock EHR HTTP Server...\n");
 
-console.log('Testing Mock EHR Server...\n');
+  // Health check
+  console.log("1. Health check (GET /)...");
+  const health = await fetch(BASE_URL);
+  const healthData = await health.json();
+  if (healthData.status !== "ok") {
+    throw new Error(`Health check failed: ${JSON.stringify(healthData)}`);
+  }
+  console.log("   ✓ OK\n");
 
-const server = spawn('node', [serverPath]);
+  // Initialize
+  console.log("2. Initialize...");
+  const init = await sendMCP("initialize", {
+    protocolVersion: "2024-11-05",
+    capabilities: {},
+    clientInfo: { name: "test-client", version: "1.0.0" }
+  });
+  if (init.error) throw new Error(init.error.message);
+  if (init.result?.serverInfo?.name !== "mock-ehr-server") {
+    throw new Error(`Unexpected init: ${JSON.stringify(init)}`);
+  }
+  console.log("   ✓ OK\n");
 
-let output = '';
+  // Tools list
+  console.log("3. tools/list...");
+  const tools = await sendMCP("tools/list");
+  if (tools.error) throw new Error(tools.error.message);
+  const toolCount = tools.result?.tools?.length ?? 0;
+  if (toolCount < 1) throw new Error("No tools returned");
+  console.log(`   ✓ OK (${toolCount} tools)\n`);
 
-server.stdout.on('data', (data) => {
-  output += data.toString();
-  console.log('Received:', data.toString().trim());
-});
+  // tools/call get_patients
+  console.log("4. tools/call (get_patients)...");
+  const patients = await sendMCP("tools/call", {
+    name: "get_patients",
+    arguments: {}
+  });
+  if (patients.error) throw new Error(patients.error.message);
+  const patientList = JSON.parse(patients.result?.content?.[0]?.text || "[]");
+  if (!Array.isArray(patientList)) throw new Error("Expected array of patients");
+  console.log(`   ✓ OK (${patientList.length} patients)\n`);
 
-server.stderr.on('data', (data) => {
-  console.log('Server log:', data.toString().trim());
-});
+  // Prompts list
+  console.log("5. prompts/list...");
+  const prompts = await sendMCP("prompts/list");
+  if (prompts.error) throw new Error(prompts.error.message);
+  const promptCount = prompts.result?.prompts?.length ?? 0;
+  if (promptCount < 1) throw new Error("No prompts returned");
+  console.log(`   ✓ OK (${promptCount} prompts)\n`);
 
-// Wait for server to start
-setTimeout(() => {
-  console.log('\n Sending initialize request...');
-  const initRequest = {
-    jsonrpc: '2.0',
-    id: 1,
-    method: 'initialize',
-    params: {
-      protocolVersion: '2024-11-05',
-      capabilities: {},
-      clientInfo: {
-        name: 'test-client',
-        version: '1.0.0'
-      }
-    }
-  };
-  server.stdin.write(JSON.stringify(initRequest) + '\n');
-}, 1000);
+  // prompts/get patient_summary
+  console.log("6. prompts/get (patient_summary)...");
+  const summary = await sendMCP("prompts/get", {
+    name: "patient_summary",
+    arguments: { patientId: "P001" }
+  });
+  if (summary.error) throw new Error(summary.error.message);
+  if (!summary.result?.messages?.[0]) throw new Error("No summary message");
+  console.log("   ✓ OK\n");
 
-// Send initialized notification
-setTimeout(() => {
-  console.log('Sending initialized notification...');
-  const initializedNotification = {
-    jsonrpc: '2.0',
-    method: 'initialized'
-  };
-  server.stdin.write(JSON.stringify(initializedNotification) + '\n');
-}, 1500);
+  console.log("All tests passed!\n");
+}
 
-// Send notifications/initialized (what Inspector actually sends)
-setTimeout(() => {
-  console.log('Sending notifications/initialized...');
-  const notifInitialized = {
-    jsonrpc: '2.0',
-    method: 'notifications/initialized'
-  };
-  server.stdin.write(JSON.stringify(notifInitialized) + '\n');
-}, 1700);
+async function main() {
+  try {
+    await runTests();
+    process.exit(0);
+  } catch (err) {
+    console.error("Test failed:", err.message);
+    process.exit(1);
+  }
+}
 
-// Test tools/list
-setTimeout(() => {
-  console.log('Sending tools/list request...');
-  const toolsRequest = {
-    jsonrpc: '2.0',
-    id: 2,
-    method: 'tools/list'
-  };
-  server.stdin.write(JSON.stringify(toolsRequest) + '\n');
-}, 2000);
-
-// Test get_patients tool
-setTimeout(() => {
-  console.log('Sending tools/call (get_patients) request...');
-  const callRequest = {
-    jsonrpc: '2.0',
-    id: 3,
-    method: 'tools/call',
-    params: {
-      name: 'get_patients',
-      arguments: {}
-    }
-  };
-  server.stdin.write(JSON.stringify(callRequest) + '\n');
-}, 2500);
-
-// Test prompts/list
-setTimeout(() => {
-  console.log('Sending prompts/list request...');
-  const promptsListRequest = {
-    jsonrpc: '2.0',
-    id: 4,
-    method: 'prompts/list'
-  };
-  server.stdin.write(JSON.stringify(promptsListRequest) + '\n');
-}, 3000);
-
-// Test prompts/get for patient_summary
-setTimeout(() => {
-  console.log('Sending prompts/get (patient_summary) request...');
-  const promptGetRequest = {
-    jsonrpc: '2.0',
-    id: 5,
-    method: 'prompts/get',
-    params: {
-      name: 'patient_summary',
-      arguments: {
-        patientId: 'P001'
-      }
-    }
-  };
-  server.stdin.write(JSON.stringify(promptGetRequest) + '\n');
-}, 3500);
-
-// Clean up
-setTimeout(() => {
-  console.log('\nTest complete! Server responded correctly.\n');
-  server.kill();
-  process.exit(0);
-}, 5000);
-
-server.on('error', (error) => {
-  console.error('Error:', error);
-  process.exit(1);
-});
+main();

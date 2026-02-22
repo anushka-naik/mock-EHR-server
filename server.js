@@ -60,6 +60,82 @@ class MockEHRServer {
   async getPatient(id) {
     return this.data.patients.find(p => p.id === id) || null;
   }
+
+  async getAppointments(patientId = null, filters = {}) {
+    let appointments = [...this.data.appointments];
+    if (patientId) {
+      appointments = appointments.filter(a => a.patientId === patientId);
+    }
+    if (filters.status) {
+      appointments = appointments.filter(a => a.status === filters.status);
+    }
+    if (filters.fromDate) {
+      appointments = appointments.filter(a => new Date(a.dateTime) >= new Date(filters.fromDate));
+    }
+    if (filters.toDate) {
+      appointments = appointments.filter(a => new Date(a.dateTime) <= new Date(filters.toDate));
+    }
+    return appointments.sort((a, b) => new Date(a.dateTime) - new Date(b.dateTime));
+  }
+
+  async createAppointment(appointmentData) {
+    const newId = `A${String(this.data.appointments.length + 1).padStart(3, "0")}`;
+    const newAppointment = { id: newId, status: "scheduled", ...appointmentData };
+    this.data.appointments.push(newAppointment);
+    await this.saveData();
+    return newAppointment;
+  }
+
+  async updateAppointment(appointmentId, updates) {
+    const index = this.data.appointments.findIndex(a => a.id === appointmentId);
+    if (index === -1) throw new Error(`Appointment ${appointmentId} not found`);
+    this.data.appointments[index] = { ...this.data.appointments[index], ...updates };
+    await this.saveData();
+    return this.data.appointments[index];
+  }
+
+  async getMedications(patientId) {
+    return this.data.medications.filter(m => m.patientId === patientId);
+  }
+
+  async addMedication(medicationData) {
+    const newId = `M${String(this.data.medications.length + 1).padStart(3, "0")}`;
+    const newMedication = { id: newId, status: "active", ...medicationData };
+    this.data.medications.push(newMedication);
+    await this.saveData();
+    return newMedication;
+  }
+
+  async getVitals(patientId, filters = {}) {
+    let vitals = this.data.vitals.filter(v => v.patientId === patientId);
+    if (filters.fromDate) {
+      vitals = vitals.filter(v => new Date(v.recordedDate) >= new Date(filters.fromDate));
+    }
+    if (filters.toDate) {
+      vitals = vitals.filter(v => new Date(v.recordedDate) <= new Date(filters.toDate));
+    }
+    return vitals.sort((a, b) => new Date(b.recordedDate) - new Date(a.recordedDate));
+  }
+
+  async addVitals(vitalsData) {
+    const newId = `V${String(this.data.vitals.length + 1).padStart(3, "0")}`;
+    const newVitals = { id: newId, recordedDate: new Date().toISOString(), ...vitalsData };
+    this.data.vitals.push(newVitals);
+    await this.saveData();
+    return newVitals;
+  }
+
+  async getLabResults(patientId) {
+    return this.data.labResults.filter(l => l.patientId === patientId);
+  }
+
+  async getProviders() {
+    return this.data.providers;
+  }
+
+  async getProvider(providerId) {
+    return this.data.providers.find(p => p.id === providerId) || null;
+  }
 }
 
 async function handleMCPRequest(server, request) {

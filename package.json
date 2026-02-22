@@ -4,7 +4,8 @@
   "description": "Mock EHR system for development and testing",
   "type": "module",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node test.js"
   },
   "dependencies": {
     "express": "^5.2.1"
